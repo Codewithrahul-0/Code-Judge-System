@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-5">
+
+        <div class="text-center mb-5">
+
+            <h1 class="fw-bold mb-3">
+
+                Submission Result
+
+            </h1>
+
+            {% if status == "Accepted" %}
+
+                <span class="badge bg-success fs-5">
+
+                    Accepted
+
+                </span>
+
+            {% elif status == "Wrong Answer" %}
+
+                <span class="badge bg-danger fs-5">
+
+                    Wrong Answer
+
+                </span>
+
+            {% elif status == "Time Limit Exceeded" %}
+
+                <span class="badge bg-dark fs-5">
+
+                    Time Limit Exceeded
+
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-warning text-dark fs-5">
+
+                    Runtime Error
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-4">
+
+                <h5 class="fw-bold mb-3">
+
+                    Input
+
+                </h5>
+
+                <div class="bg-light rounded p-4">
+
+                    <pre>{{ custom_input }}</pre>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 mb-4">
+
+                <h5 class="fw-bold mb-3">
+
+                    Your Output
+
+                </h5>
+
+                <div class="bg-light rounded p-4">
+
+                    <pre>{{ output }}</pre>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-12 mb-4">
+
+                <h5 class="fw-bold mb-3">
+
+                    Expected Output
+
+                </h5>
+
+                <div class="bg-light rounded p-4">
+
+                    <pre>{{ expected }}</pre>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="text-center">
+
+            <a
+                href="/problems/{{ problem.id }}/"
+                class="btn btn-primary px-4"
+            >
+
+                Try Again
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h2 class="fw-bold mb-1">
+
+                    {{ submission.problem.title }}
+
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    Submitted by
+                    {{ submission.user.username }}
+
+                </p>
+
+            </div>
+
+            <div>
+
+                {% if submission.status == "Accepted" %}
+
+                    <span class="badge bg-success fs-6">
+
+                        Accepted
+
+                    </span>
+
+                {% elif submission.status == "Wrong Answer" %}
+
+                    <span class="badge bg-danger fs-6">
+
+                        Wrong Answer
+
+                    </span>
+
+                {% elif submission.status == "Time Limit Exceeded" %}
+
+                    <span class="badge bg-dark fs-6">
+
+                        Time Limit Exceeded
+
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-warning text-dark fs-6">
+
+                        Runtime Error
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h5 class="fw-bold mb-3">
+            Submitted Code
+        </h5>
+
+        <div
+            class="rounded p-4 mb-4"
+            style="
+                background:#0d1117;
+                color:white;
+                overflow:auto;
+            "
+        >
+
+<pre>{{ submission.code }}</pre>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-4">
+
+                <h5 class="fw-bold mb-3">
+                    Output
+                </h5>
+
+                <div class="bg-light rounded p-4">
+
+                    <pre>{{ submission.output }}</pre>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 mb-4">
+
+                <h5 class="fw-bold mb-3">
+                    Submitted At
+                </h5>
+
+                <div class="bg-light rounded p-4">
+
+                    {{ submission.created_at }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

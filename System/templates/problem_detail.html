@@ -1,0 +1,333 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+    <!-- LEFT -->
+
+    <div class="col-lg-5 mb-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h2 class="fw-bold mb-0">
+
+                        {{ problem.title }}
+
+                    </h2>
+
+                    {% if problem.difficulty == "Easy" %}
+
+                        <span class="badge bg-success">
+
+                            Easy
+
+                        </span>
+
+                    {% elif problem.difficulty == "Medium" %}
+
+                        <span class="badge bg-warning text-dark">
+
+                            Medium
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-danger">
+
+                            Hard
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <hr>
+
+                <h5 class="fw-bold">
+
+                    Problem Statement
+
+                </h5>
+
+                <p class="text-muted">
+
+                    {{ problem.description }}
+
+                </p>
+
+                <hr>
+
+                <h5 class="fw-bold">
+
+                    Example Input
+
+                </h5>
+
+                <div class="bg-light rounded p-3 mb-4">
+
+                    <code>
+
+                        {{ problem.testcase_input }}
+
+                    </code>
+
+                </div>
+
+                <h5 class="fw-bold">
+
+                    Expected Output
+
+                </h5>
+
+                <div class="bg-light rounded p-3">
+
+                    <code>
+
+                        {{ problem.expected_output }}
+
+                    </code>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="col-lg-7">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-dark text-white p-3">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <h5 class="mb-0">
+
+                        VS Code Editor
+
+                    </h5>
+
+                </div>
+
+            </div>
+
+            <div class="card-body p-0">
+
+                {% if request.user.is_authenticated %}
+
+                <form method="POST" action="/judge/run/">
+
+                    {% csrf_token %}
+
+                    <div class="p-3 border-bottom bg-light">
+
+                        <select
+                            name="language"
+                            class="form-select"
+                            style="max-width:200px;"
+                        >
+
+                            <option value="python">
+
+                                Python
+
+                            </option>
+
+                            <option value="cpp">
+
+                                C++
+
+                            </option>
+
+                            <option value="java">
+
+                                Java
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <input
+                        type="hidden"
+                        name="problem_id"
+                        value="{{ problem.id }}"
+                    >
+
+                    <!-- ACE EDITOR -->
+
+                    <div
+                        id="editor"
+                        style="
+                            height:600px;
+                            width:100%;
+                            min-height:600px;
+                        "
+                    ></div>
+
+                    <textarea
+                        name="code"
+                        id="code"
+                        hidden
+                    ></textarea>
+
+                    <!-- CUSTOM INPUT -->
+
+                    <div class="p-4 border-top">
+
+                        <label class="fw-bold mb-2">
+
+                            Custom Input
+
+                        </label>
+
+                        <textarea
+                            name="custom_input"
+                            class="form-control"
+                            rows="5"
+                            placeholder="Enter custom input..."
+                            style="
+                                background:#161b22;
+                                color:white;
+                                border:none;
+                            "
+                        ></textarea>
+
+                    </div>
+
+                    <!-- BUTTON -->
+
+                    <div class="p-4 border-top">
+
+                        <button
+                            type="submit"
+                            class="btn btn-success px-4"
+                        >
+
+                            ▶ Run Code
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                {% else %}
+
+                <div class="p-5 text-center">
+
+                    <div class="alert alert-warning">
+
+                        Please login to solve problems.
+
+                    </div>
+
+                    <a
+                        href="/login/"
+                        class="btn btn-primary"
+                    >
+
+                        Login
+
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ACE EDITOR SCRIPT -->
+
+<script>
+
+window.onload = function(){
+
+    const editor = ace.edit("editor");
+
+    editor.setTheme(
+        "ace/theme/monokai"
+    );
+
+    editor.session.setMode(
+        "ace/mode/python"
+    );
+
+    editor.setOptions({
+
+        fontSize: "16px",
+
+        enableBasicAutocompletion: true,
+
+        enableLiveAutocompletion: true
+
+    });
+
+    editor.setValue(
+
+`# Write your Python code here
+
+print("Hello World")
+`,
+
+    1
+
+    );
+
+    const savedCode = localStorage.getItem(
+
+        'saved_code_{{ problem.id }}'
+
+    );
+
+    if(savedCode){
+
+        editor.setValue(savedCode, 1);
+
+    }
+
+    editor.session.on('change', function(){
+
+        localStorage.setItem(
+
+            'saved_code_{{ problem.id }}',
+
+            editor.getValue()
+
+        );
+
+    });
+
+    const form = document.querySelector('form');
+
+    form.addEventListener('submit', function(){
+
+        document.getElementById('code').value =
+
+        editor.getValue();
+
+    });
+
+};
+
+</script>
+
+{% endblock %}

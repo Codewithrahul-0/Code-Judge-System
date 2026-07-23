@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- PROFILE HEADER -->
+
+<div class="card border-0 shadow-sm mb-5">
+
+    <div class="card-body p-5">
+
+        <div class="d-flex align-items-center">
+
+            <div
+                class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center me-4"
+                style="
+                    width:90px;
+                    height:90px;
+                    font-size:35px;
+                    font-weight:bold;
+                "
+            >
+
+                {{ request.user.username|first|upper }}
+
+            </div>
+
+            <div>
+
+                <h2 class="fw-bold mb-1">
+
+                    {{ request.user.username }}
+
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    {{ request.user.email }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- STATS -->
+
+<div class="row mb-5">
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card border-0 shadow-sm text-center p-4">
+
+            <h1 class="fw-bold text-primary">
+
+                {{ submissions_count }}
+
+            </h1>
+
+            <p class="text-muted mb-0">
+
+                Total Submissions
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card border-0 shadow-sm text-center p-4">
+
+            <h1 class="fw-bold text-success">
+
+                {{ accepted_count }}
+
+            </h1>
+
+            <p class="text-muted mb-0">
+
+                Accepted
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card border-0 shadow-sm text-center p-4">
+
+            <h1 class="fw-bold text-danger">
+
+                {{ wrong_count }}
+
+            </h1>
+
+            <p class="text-muted mb-0">
+
+                Wrong Answers
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card border-0 shadow-sm text-center p-4">
+
+            <h1 class="fw-bold text-warning">
+
+                {{ runtime_count }}
+
+            </h1>
+
+            <p class="text-muted mb-0">
+
+                Runtime Errors
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- RECENT SUBMISSIONS -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-dark text-white p-4">
+
+        <h4 class="mb-0">
+
+            Recent Activity
+
+        </h4>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover mb-0">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th class="p-3">
+                        Problem
+                    </th>
+
+                    <th class="p-3">
+                        Status
+                    </th>
+
+                    <th class="p-3">
+                        Submitted At
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for submission in recent_submissions %}
+
+                <tr>
+
+                    <td class="p-3 fw-semibold">
+
+                        {{ submission.problem.title }}
+
+                    </td>
+
+                    <td class="p-3">
+
+                        {% if submission.status == "Accepted" %}
+
+                            <span class="badge bg-success">
+
+                                Accepted
+
+                            </span>
+
+                        {% elif submission.status == "Wrong Answer" %}
+
+                            <span class="badge bg-danger">
+
+                                Wrong Answer
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                Runtime Error
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td class="p-3 text-muted">
+
+                        {{ submission.created_at }}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="3"
+                        class="text-center p-5"
+                    >
+
+                        No submissions yet.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
